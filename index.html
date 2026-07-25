@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0d1720"/>
+<title>Cusco 2026 — Guia do Pet</title>
+<style>
+:root{
+  --bg:#081018; --panel:#101c27; --panel2:#152431; --text:#eef4f7; --muted:#a9b8c2;
+  --gold:#e9b949; --cyan:#67d4d0; --red:#ff7b72; --green:#67d391; --border:#263846;
+  --shadow:0 12px 32px rgba(0,0,0,.28); --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#071018 0%,#0b1620 45%,#081018 100%);color:var(--text);
+font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.top{
+ position:sticky;top:0;z-index:50;background:rgba(8,16,24,.88);backdrop-filter:blur(16px);
+ border-bottom:1px solid var(--border);padding:max(10px,env(safe-area-inset-top)) 14px 10px
+}
+.toprow{max-width:1100px;margin:auto;display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--gold),#f5d98b);color:#17202a;font-size:22px;font-weight:900}
+.title{flex:1}.title b{display:block;font-size:16px}.title span{color:var(--muted);font-size:12px}
+.nav{max-width:1100px;margin:9px auto 0;display:flex;gap:8px;overflow:auto;padding-bottom:2px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;background:var(--panel);border:1px solid var(--border);padding:7px 11px;border-radius:999px;font-size:12px}
+main{max-width:1100px;margin:auto;padding:18px 14px 80px}
+.hero{background:
+ radial-gradient(circle at 90% 10%,rgba(103,212,208,.18),transparent 35%),
+ radial-gradient(circle at 10% 100%,rgba(233,185,73,.17),transparent 40%),
+ var(--panel);border:1px solid var(--border);border-radius:28px;padding:22px;box-shadow:var(--shadow)}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:11px}
+h1{font-size:clamp(28px,7vw,52px);line-height:1.05;margin:7px 0 10px}
+.hero p{color:var(--muted);max-width:720px;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.metric{background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:16px;padding:12px}
+.metric small{color:var(--muted);display:block}.metric strong{font-size:17px}
+section{scroll-margin-top:110px;margin-top:24px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.section-title h2{font-size:21px;margin:0}.section-title p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.card{grid-column:span 4;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.card.wide{grid-column:span 8}.card.full{grid-column:1/-1}.card.half{grid-column:span 6}
+.card h3{margin:0 0 5px;font-size:17px}.card p{color:var(--muted);margin:4px 0}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#20313e;color:#dbe6ec;font-size:11px;font-weight:700}
+.badge.gold{background:rgba(233,185,73,.13);color:#f6d77f;border:1px solid rgba(233,185,73,.25)}
+.badge.green{background:rgba(103,211,145,.12);color:#91e6ad;border:1px solid rgba(103,211,145,.25)}
+.badge.red{background:rgba(255,123,114,.12);color:#ffaaa4;border:1px solid rgba(255,123,114,.25)}
+.notice{border-left:4px solid var(--gold);background:rgba(233,185,73,.09);padding:12px 14px;border-radius:12px;margin-top:10px}
+.day{background:var(--panel);border:1px solid var(--border);border-radius:24px;margin:14px 0;overflow:hidden;box-shadow:var(--shadow)}
+.dayhead{padding:17px 18px;background:linear-gradient(90deg,rgba(103,212,208,.08),rgba(233,185,73,.06));display:flex;gap:12px;align-items:center}
+.datebox{min-width:58px;text-align:center;background:#07121a;border:1px solid var(--border);border-radius:14px;padding:8px}
+.datebox strong{display:block;font-size:21px;color:var(--gold)}.datebox small{color:var(--muted)}
+.dayhead h3{margin:0;font-size:19px}.dayhead p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.daybody{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.75fr);gap:16px;padding:17px}
+.timeline{position:relative;padding-left:25px}
+.timeline:before{content:"";position:absolute;left:7px;top:5px;bottom:5px;width:2px;background:#314653}
+.stop{position:relative;margin-bottom:15px;padding-bottom:2px}
+.stop:before{content:"";position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px #17303a}
+.time{font-size:12px;color:var(--gold);font-weight:850;letter-spacing:.04em}
+.stop b{display:block;margin:1px 0}.stop span{color:var(--muted);font-size:13px}
+.sidebox{background:#0b151e;border:1px solid var(--border);border-radius:16px;padding:13px;margin-bottom:10px}
+.sidebox h4{margin:0 0 7px;font-size:13px}.sidebox ul{padding-left:18px;margin:0;color:var(--muted)}
+.sidebox li{margin:4px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.btn{border:1px solid var(--border);background:#182936;padding:8px 10px;border-radius:11px;color:var(--text);font-weight:700;font-size:12px;cursor:pointer}
+.btn.primary{background:var(--gold);color:#17202a;border-color:transparent}
+.btn.cyan{background:var(--cyan);color:#102027;border-color:transparent}
+.route{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;margin:5px 0}
+.route .arrow{color:var(--cyan);font-weight:900}
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.check{display:flex;gap:8px;align-items:flex-start;background:#0c1821;border:1px solid var(--border);padding:9px;border-radius:12px}
+.check input{margin-top:3px;accent-color:var(--gold)}
+.check span{font-size:12px;color:#d6e0e5}
+.place{display:flex;gap:12px;align-items:flex-start}
+.icon{width:42px;height:42px;flex:none;border-radius:13px;background:#1b303d;display:grid;place-items:center;font-size:20px}
+.place small{color:var(--muted)}
+.price{font-weight:800;color:#9ae3b2}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.total{font-size:24px;color:var(--gold);font-weight:900}
+.expense-form{display:grid;grid-template-columns:1fr 90px 90px auto;gap:8px}
+input{background:#0b151e;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;min-width:0}
+footer{text-align:center;color:var(--muted);padding:25px 10px;font-size:12px}
+.mobilebar{display:none}
+@media(max-width:760px){
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .card,.card.wide,.card.half{grid-column:1/-1}
+ .daybody{grid-template-columns:1fr}
+ .checklist{grid-template-columns:1fr}
+ .expense-form{grid-template-columns:1fr 1fr}.expense-form input:first-child{grid-column:1/-1}
+ .mobilebar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:60;bottom:0;left:0;right:0;
+ background:rgba(8,16,24,.94);backdrop-filter:blur(15px);border-top:1px solid var(--border);
+ padding:8px 8px max(8px,env(safe-area-inset-bottom))}
+ .mobilebar a{text-align:center;font-size:10px;color:var(--muted)}.mobilebar b{display:block;font-size:19px}
+ main{padding-bottom:100px}.nav{display:none}
+}
+@media print{
+ .top,.mobilebar,.btn,.expense-form{display:none!important}body{background:white;color:#111}.card,.day,.hero{box-shadow:none;border:1px solid #ccc;background:white}
+ .hero p,.card p,.stop span,.sidebox ul,.route,.place small{color:#444}.daybody{grid-template-columns:1.6fr .8fr}.day{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="toprow">
+  <div class="logo">⛰</div>
+  <div class="title"><b>Cusco 2026</b><span>Guia pessoal do Pet · 03 a 09 de outubro</span></div>
+  <button class="btn" onclick="window.print()">PDF / imprimir</button>
+ </div>
+ <nav class="nav">
+  <a href="#inicio">Início</a><a href="#roteiro">Roteiro</a><a href="#comer">Comer & comprar</a>
+  <a href="#roupas">Roupas</a><a href="#reservas">Reservas</a><a href="#gastos">Gastos</a><a href="#checklists">Checklists</a>
+ </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+ <div class="kicker">Peru · viagem econômica e fotogênica</div>
+ <h1>Cusco, Machu Picchu<br/>e Andes em 7 dias</h1>
+ <p>Roteiro desenhado para caminhar sempre que fizer sentido, preservar energia na altitude e encaixar os lugares salvos sem comprometer os horários fixos.</p>
+ <div class="metrics">
+  <div class="metric"><small>Chegada em Cusco</small><strong>03/10 · 14:50</strong></div>
+  <div class="metric"><small>Machu Picchu</small><strong>06/10 · 07:00</strong></div>
+  <div class="metric"><small>Volta ao Brasil</small><strong>09/10 · 10:05</strong></div>
+  <div class="metric"><small>Contagem regressiva</small><strong id="countdown">—</strong></div>
+ </div>
+ <div class="notice"><b>Horários dos voos:</b> cada trecho aparece no horário local do aeroporto. Em outubro, Cusco/Lima ficam 2 horas atrás de São Paulo. Siga o horário exibido no bilhete, sem converter.</div>
+</section>
+
+<section id="reservas">
+ <div class="section-title"><h2>Reservas e horários fixos</h2><p>O que não pode atrasar</p></div>
+ <div class="grid">
+  <article class="card"><span class="badge gold">✈ IDA</span><h3>São Paulo → Cusco</h3>
+   <p>03/10: GRU 08:15 → LIM 11:25<br/>LIM 13:25 → CUZ 14:50</p>
+  </article>
+  <article class="card"><span class="badge gold">🚆 IDA MACHU PICCHU</span><h3>05/10 · bimodal</h3>
+   <p>Embarque ônibus 04:00 · saída 04:30<br/>Av. El Sol 843 → Ollantaytambo<br/>Trem 07:22 → Aguas Calientes ~09:02</p>
+  </article>
+  <article class="card"><span class="badge gold">🏛 INGRESSO</span><h3>Machu Picchu</h3>
+   <p>06/10 · entrada às 07:00<br/>Chegar à fila do ônibus por volta de 05:20–05:30.</p>
+  </article>
+  <article class="card"><span class="badge gold">🚆 VOLTA</span><h3>06/10 · bimodal</h3>
+   <p>Trem 16:22 → Ollantaytambo<br/>Ônibus 18:20 → Wanchaq 20:30</p>
+  </article>
+  <article class="card"><span class="badge red">⛰ TOURS</span><h3>Humantay e Vinicunca</h3>
+   <p>07/10 e 08/10. Considerei busca por volta de <b>04:00 da manhã</b>. Confirme com a agência: “4 da tarde” não é compatível com tours de dia inteiro.</p>
+  </article>
+  <article class="card"><span class="badge gold">✈ VOLTA</span><h3>Cusco → São Paulo</h3>
+   <p>09/10: CUZ 10:05 → LIM 11:40<br/>LIM 13:30 → GRU 20:10</p>
+  </article>
+ </div>
+</section>
+
+<section id="roteiro">
+ <div class="section-title"><h2>Roteiro hora a hora</h2><p>Tempos com margem e prioridade a trajetos a pé</p></div>
+
+ <article class="day">
+  <div class="dayhead"><div class="datebox"><strong>03</strong><small>SÁB</small></div><div><h3>Chegada, aclimatação e compras</h3><p>Dia leve · não force o corpo nas primeiras horas</p></div></div>
+  <div class="daybody">
+   <div class="timeline">
+    <div class="stop"><div class="time">14:50</div><b>Pouso em Cusco</b><span>Imigração/bagagem e saída estimada entre 15:20 e 15:40.</span></div>
+    <div class="stop"><div class="time">15:35–16:05</div><b>Táxi ao Net House Cusco</b><span>Calle Unión 140. Aproximadamente 15–25 min, conforme trânsito. Aqui vale táxi: mala + altitude.</span></div>
+    <div class="stop"><div class="time">16:10–16:50</div><b>Check-in e pausa</b><span>Água, banho rápido e lanche leve. Evite álcool.</span></div>
+    <div class="stop"><div class="time">17:00–18:00</div><b>Artesanías Asunta — prioridade do dia</b><span>Comprar fleece/poncho, gorro, luvas e peças para fotos. Vá primeiro para não depender do horário de fechamento.</span>
+      <div class="btnrow"><a class="btn cyan" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Artesanias+Asunta+Cusco">Abrir no Maps</a></div>
+    </div>
+    <div class="stop"><div class="time">18:05–18:45</div><b>Plaza de Armas + ruas do centro</b><span>Passeio curto, fotos e reconhecimento da região.</span></div>
+    <div class="stop"><div class="time">19:00–20:15</div><b>Jantar na Casa Carbajal</b><span>Cozinha peruana/andina em Calle Marqués. Reserve 1h–1h15.</span>
+      <div class="btnrow"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Casa+Carbajal+Calle+Marques+208+Cusco">Maps</a></div>
+    </div>
+    <div class="stop"><div class="time">20:15–20:35</div><b>Volta ao hotel a pé</b><span>Faça devagar; o primeiro dia costuma pesar mais que o esperado.</span></div>
+   </div>
+   <aside>
+    <div class="sidebox"><h4>👕 Roupa</h4><ul><li>Camiseta + casaco leve</li><li>Calça confortável</li><li>Tênis já amaciado</li><li>À noite: fleece/jaqueta</li></ul></div>
+    <div class="sidebox"><h4>📸 Compra inteligente</h4><ul><li>Vermelho, vinho ou mostarda destacam no lago</li><li>Bege, branco e verde oliva ficam ótimos em Machu Picchu</li><li>Evite depender de “alpaca” muito barata como roupa técnica</li></ul></div>
+    <div class="sidebox"><h4>⚡ Energia</h4><span class="badge green">LEVE</span></div>
+   </aside>
+  </div>
+ </article>
+
+ <article class="day">
+  <div class="dayhead"><div class="datebox"><strong>04</strong><small>DOM</small></div><div><h3>Cusco histórico, San Blas e gastronomia</h3><p>Seu melhor dia para encaixar os lugares salvos</p></div></div>
+  <div class="daybody">
+   <div class="timeline">
+    <div class="stop"><div class="time">08:00–08:40</div><b>Café no hotel / Mercado de San Pedro</b><span>Comece sem pressa. Mercado fica muito perto do Net House.</span></div>
+    <div class="stop"><div class="time">09:00–10:30</div><b>Centro histórico: Plaza de Armas e Qorikancha</b><span>Caminhada gradual. Reserve cerca de 45 min para cada área.</span></div>
+    <div class="stop"><div class="time">10:45–11:30</div><b>Mercado de San Blas</b><span>Subida a pé: calcule 15–25 min desde a Plaza, com pausas.</span>
+      <div class="btnrow"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mercado+de+San+Blas+Cusco">Maps</a></div>
+    </div>
+    <div class="stop"><div class="time">12:00–13:15</div><b>Almoço no Sakana CeviSushi</b><span>Chegue cedo: cevicherias podem encerrar quando o peixe acaba. Ceviche é o objetivo.</span>
+      <div class="btnrow"><a class="btn cyan" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Sakana+CeviSushi+Tandapata+Cusco">Maps</a></div>
+    </div>
+    <div class="stop"><div class="time">13:30–14:30</div><b>San Blas sem pressa</b><span>Mirantes, lojinhas e ruas estreitas. Desça lentamente rumo ao centro.</span></div>
+    <div class="stop"><div class="time">15:00–16:00</div><b>Café da tarde no Aura</b><span>Pausa estratégica antes do fim do dia.</span>
+      <div class="btnrow"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Aura+Restaurante+Cusco">Pesquisar no Maps</a></div>
+    </div>
+    <div class="stop"><div class="time">16:15–17:15</div><b>Compras finais / Artesanías Asunta</b><span>Janela reserva caso não encontre tudo no sábado.</span></div>
+    <div class="stop"><div class="time">18:00–19:00</div><b>Jantar cedo: Super Pollo ou Saso</b><span>Priorize refeição simples e encerre cedo.</span>
+      <div class="btnrow"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Super+Pollo+Cusco">Super Pollo</a><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Saso+Restaurante+Cusco">Saso</a></div>
+    </div>
+    <div class="stop"><div class="time">19:30</div><b>Hotel e preparação para o bimodal</b><span>Separar documentos, água e mochila. Dormir até 21:00.</span></div>
+   </div>
+   <aside>
+    <div class="sidebox"><h4>👕 Roupa</h4><ul><li>Camadas leves</li><li>Corta-vento na mochila</li><li>Calçado confortável</li><li>Boné + protetor solar</li></ul></div>
+    <div class="sidebox"><h4>🚶 Deslocamento</h4><p>Quase tudo a pé. San Blas tem subida; use táxi apenas se sentir a altitude.</p></div>
+    <div class="sidebox"><h4>⚠ Amanhã</h4><p>Sair do hotel por volta de <b>03:35</b>. Peça táxi na recepção na noite anterior.</p></div>
+   </aside>
+  </div>
+ </article>
+
+ <article class="day">
+  <div class="dayhead"><div class="datebox"><strong>05</strong><small>SEG</small></div><div><h3>Bimodal e tarde em Aguas Calientes</h3><p>Dia longo, mas sem trilha pesada</p></div></div>
+  <div class="daybody">
+   <div class="timeline">
+    <div class="stop"><div class="time">03:20</div><b>Acordar</b><span>Higiene rápida, lanche e conferência de documentos.</span></div>
+    <div class="stop"><div class="time">03:35</div><b>Táxi Net House → Av. El Sol 843</b><span>Não vá a pé de madrugada com mala. Chegue antes das 04:00.</span>
+      <div class="btnrow"><a class="btn cyan" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=Net+House+Cusco+Calle+Union+140&destination=Av.+El+Sol+843+Cusco&travelmode=driving">Abrir rota</a></div>
+    </div>
+    <div class="stop"><div class="time">04:00 / 04:30</div><b>Embarque / saída do ônibus bimodal</b><span>Av. El Sol 843 → Ollantaytambo, cerca de 2h.</span></div>
+    <div class="stop"><div class="time">06:52 / 07:22</div><b>Embarque / saída do trem Expedition</b><span>Ollantaytambo → Machu Picchu Pueblo, cerca de 1h40.</span></div>
+    <div class="stop"><div class="time">~09:02</div><b>Chegada a Aguas Calientes</b><span>Deixe a bagagem no hotel mesmo antes do check-in, se necessário.</span></div>
+    <div class="stop"><div class="time">10:00–12:00</div><b>Pueblo e mercado artesanal</b><span>Caminhada leve, reconhecimento da estação e ponto dos ônibus.</span></div>
+    <div class="stop"><div class="time">12:15–13:30</div><b>Almoço</b><span>Escolha um lugar com menu visível; evite exagerar em álcool ou fritura.</span></div>
+    <div class="stop"><div class="time">14:00–16:30</div><b>Termas ou descanso</b><span>Termas são opcionais. A melhor estratégia para Machu Picchu é preservar energia.</span></div>
+    <div class="stop"><div class="time">18:30–19:30</div><b>Jantar e organização</b><span>Deixe roupas e documentos prontos. Dormir até 21:00.</span></div>
+   </div>
+   <aside>
+    <div class="sidebox"><h4>👕 Roupa</h4><ul><li>Camiseta + fleece</li><li>Jaqueta leve/corta-vento</li><li>Calça confortável</li><li>Tênis</li></ul></div>
+    <div class="sidebox"><h4>🎒 Mochila</h4><ul><li>Documento original</li><li>Bilhetes offline</li><li>Power bank</li><li>Água e lanche</li><li>Capa de chuva compacta</li></ul></div>
+    <div class="sidebox"><h4>⚡ Energia</h4><span class="badge gold">MODERADO</span></div>
+   </aside>
+  </div>
+ </article>
+
+ <article class="day">
+  <div class="dayhead"><div class="datebox"><strong>06</strong><small>TER</small></div><div><h3>Machu Picchu e retorno a Cusco</h3><p>Entrada 07:00 · trem 16:22</p></div></div>
+  <div class="daybody">
+   <div class="timeline">
+    <div class="stop"><div class="time">04:50</div><b>Acordar e café rápido</b><span>Confirme com o hotel um café embalado na noite anterior.</span></div>
+    <div class="stop"><div class="time">05:20–05:30</div><b>Fila do ônibus para Machu Picchu</b><span>Ônibus leva aproximadamente 25–30 min. Ter antecedência evita estresse.</span></div>
+    <div class="stop"><div class="time">06:15–06:35</div><b>Chegada à entrada</b><span>Banheiro, documento e conferência do circuito.</span></div>
+    <div class="stop"><div class="time">07:00–10:00/11:00</div><b>Visita a Machu Picchu</b><span>Duração depende do circuito e do ritmo. Não conte com retornar ao hotel antes das 11:00.</span></div>
+    <div class="stop"><div class="time">11:00–12:00</div><b>Ônibus de volta a Aguas Calientes</b><span>Pode haver fila. Mantenha margem.</span></div>
+    <div class="stop"><div class="time">12:00–13:15</div><b>Almoço</b><span>Refeição completa, mas sem excesso.</span></div>
+    <div class="stop"><div class="time">13:15–15:10</div><b>Hotel, banho e retirada da bagagem</b><span>Depois, caminhe à estação e esteja lá por volta de 15:40–15:50.</span></div>
+    <div class="stop"><div class="time">16:22</div><b>Trem para Ollantaytambo</b><span>Serviço Expedition.</span></div>
+    <div class="stop"><div class="time">17:50 / 18:20</div><b>Conexão com ônibus bimodal</b><span>Chegada estimada a Ollantaytambo às 17:50; ônibus às 18:20.</span></div>
+    <div class="stop"><div class="time">20:30</div><b>Chegada a Wanchaq, Cusco</b><span>Táxi ao Net House: cerca de 10–20 min. Dormir imediatamente: o tour seguinte começa cedo.</span></div>
+   </div>
+   <aside>
+    <div class="sidebox"><h4>👕 Roupa para fotos</h4><ul><li>Base: camiseta branca/bege</li><li>Calça verde oliva, bege ou escura</li><li>Jaqueta leve neutra</li><li>Evite roupa muito volumosa</li></ul></div>
+    <div class="sidebox"><h4>🌦 Camadas</h4><p>Manhã fresca e úmida; pode esquentar bastante com sol. Não precisa “roupa de neve”. Use camadas e capa impermeável.</p></div>
+    <div class="sidebox"><h4>📸 Missões</h4><ul><li>Panorâmica</li><li>Foto caminhando</li><li>Vídeo vertical de 10 s</li><li>Foto sem mochila, quando permitido</li></ul></div>
+   </aside>
+  </div>
+ </article>
+
+ <article class="day">
+  <div class="dayhead"><div class="datebox"><strong>07</strong><small>QUA</small></div><div><h3>Laguna Humantay</h3><p>Tour de dia inteiro · horário exato da agência pendente</p></div></div>
+  <div class="daybody">
+   <div class="timeline">
+    <div class="stop"><div class="time">~03:30</div><b>Acordar</b><span>Use o horário confirmado pela agência. Considerei busca perto de 04:00.</span></div>
+    <div class="stop"><div class="time">~04:00</div><b>Pickup da agência</b><span>Confirme se buscam no hotel ou em ponto central.</span></div>
+    <div class="stop"><div class="time">Manhã</div><b>Transporte + café + Soraypampa</b><span>A subida é curta em distância, mas difícil pela altitude.</span></div>
+    <div class="stop"><div class="time">~09:00–12:30</div><b>Trilha e lagoa</b><span>Subida em ritmo próprio. Cavalo pode ajudar em parte do trajeto, mas não elimina toda caminhada.</span></div>
+    <div class="stop"><div class="time">Tarde</div><b>Almoço e retorno</b><span>Previsão típica de chegada a Cusco entre 17:00 e 19:00.</span></div>
+    <div class="stop"><div class="time">Noite</div><b>Jantar simples e cama</b><span>Não encaixe programa noturno: Montanha Colorida será outro dia de altitude.</span></div>
+   </div>
+   <aside>
+    <div class="sidebox"><h4>🧥 Roupa técnica em camadas</h4><ul><li>Segunda pele</li><li>Camiseta dry-fit</li><li>Fleece</li><li>Jaqueta impermeável/corta-vento</li><li>Calça de trekking</li><li>Gorro + luvas + buff</li><li>Meia mais grossa</li></ul></div>
+    <div class="sidebox"><h4>📸 Cor ideal</h4><p>Vermelho, vinho, mostarda ou branco criam contraste com a água turquesa.</p></div>
+    <div class="sidebox"><h4>⚡ Energia</h4><span class="badge red">MUITO PUXADO</span></div>
+   </aside>
+  </div>
+ </article>
+
+ <article class="day">
+  <div class="dayhead"><div class="datebox"><strong>08</strong><small>QUI</small></div><div><h3>Montanha Colorida — Vinicunca</h3><p>Maior altitude da viagem</p></div></div>
+  <div class="daybody">
+   <div class="timeline">
+    <div class="stop"><div class="time">~03:30</div><b>Acordar</b><span>Confirme pickup com a agência.</span></div>
+    <div class="stop"><div class="time">~04:00</div><b>Saída</b><span>Tour compartilhado, café e deslocamento longo.</span></div>
+    <div class="stop"><div class="time">Manhã</div><b>Trilha a Vinicunca</b><span>Ritmo lento. A altitude, não a distância, é o principal desafio.</span></div>
+    <div class="stop"><div class="time">Tarde</div><b>Almoço e retorno</b><span>Chegada típica entre 16:30 e 18:30, dependendo da agência e estrada.</span></div>
+    <div class="stop"><div class="time">19:00</div><b>Jantar rápido perto do hotel</b><span>Super Pollo é uma boa alternativa econômica caso ainda falte na lista.</span></div>
+    <div class="stop"><div class="time">20:00</div><b>Arrumar mala e fazer check-in do voo</b><span>O voo sai 10:05. Não deixe nada para sexta.</span></div>
+   </div>
+   <aside>
+    <div class="sidebox"><h4>🧥 Roupa</h4><ul><li>Mesmas camadas de Humantay</li><li>Jaqueta mais quente se houver</li><li>Buff cobrindo vento/poeira</li><li>Óculos UV</li><li>Protetor solar</li></ul></div>
+    <div class="sidebox"><h4>❄ Precisa roupa de neve?</h4><p>Normalmente não. Você precisa de <b>isolamento + corta-vento + impermeável</b>, não de macacão de neve pesado.</p></div>
+    <div class="sidebox"><h4>📸 Cor ideal</h4><p>Preto, azul-marinho, branco ou vermelho. Evite estampas andinas muito parecidas com o fundo se quiser destaque.</p></div>
+   </aside>
+  </div>
+ </article>
+
+ <article class="day">
+  <div class="dayhead"><div class="datebox"><strong>09</strong><small>SEX</small></div><div><h3>Retorno ao Brasil</h3><p>Voo 10:05 · aeroporto pequeno, mas não arrisque</p></div></div>
+  <div class="daybody">
+   <div class="timeline">
+    <div class="stop"><div class="time">06:15</div><b>Acordar e café</b><span>Conferir documentos, bagagem e compras.</span></div>
+    <div class="stop"><div class="time">07:15</div><b>Check-out</b><span>Peça táxi com antecedência.</span></div>
+    <div class="stop"><div class="time">07:30</div><b>Saída ao aeroporto</b><span>Deslocamento estimado de 20–35 min, conforme trânsito.</span></div>
+    <div class="stop"><div class="time">08:00</div><b>Chegada ao aeroporto</b><span>Margem de cerca de 2 horas para o voo doméstico com conexão internacional.</span></div>
+    <div class="stop"><div class="time">10:05–20:10</div><b>Cusco → Lima → São Paulo</b><span>Todos os horários são locais de cada aeroporto.</span></div>
+   </div>
+   <aside>
+    <div class="sidebox"><h4>👕 Roupa</h4><ul><li>Calça confortável</li><li>Camiseta</li><li>Moletom/fleece acessível</li><li>Tênis</li></ul></div>
+    <div class="sidebox"><h4>📦 Bagagem</h4><p>Coloque itens frágeis e documentos na bagagem de mão. Confira regras para líquidos e artesanato.</p></div>
+   </aside>
+  </div>
+ </article>
+</section>
+
+<section id="comer">
+ <div class="section-title"><h2>Comer e comprar</h2><p>Distribuição estratégica dos seus lugares salvos</p></div>
+ <div class="grid">
+  <article class="card"><div class="place"><div class="icon">🐟</div><div><h3>Sakana CeviSushi</h3><small>Almoço de domingo · San Blas</small><p>Ceviche/Nikkei. Chegar até 12h–13h.</p><div class="price">Reserva: ~S/60+</div></div></div></article>
+  <article class="card"><div class="place"><div class="icon">🍗</div><div><h3>Super Pollo</h3><small>Refeição econômica</small><p>Use no domingo cedo ou quinta à noite.</p><div class="price">Estimativa: S/15–30</div></div></div></article>
+  <article class="card"><div class="place"><div class="icon">☕</div><div><h3>Aura Restaurante</h3><small>Café da tarde</small><p>Janela ideal: domingo 15h.</p><div class="price">Estimativa: S/20–40</div></div></div></article>
+  <article class="card"><div class="place"><div class="icon">🍽</div><div><h3>Casa Carbajal</h3><small>Jantar do primeiro dia</small><p>Mais elaborado; média divulgada em torno de S/65.</p><div class="price">Reserva: S/60–100</div></div></div></article>
+  <article class="card"><div class="place"><div class="icon">🌙</div><div><h3>Saso</h3><small>Plano B de jantar</small><p>Coloque no domingo se quiser algo diferente do Super Pollo.</p><div class="price">Confirmar cardápio</div></div></div></article>
+  <article class="card"><div class="place"><div class="icon">🧶</div><div><h3>Artesanías Asunta</h3><small>Primeiro compromisso após o check-in</small><p>Fleece, gorro, luvas, poncho e peças para fotos.</p><div class="price">Compare qualidade e composição</div></div></div></article>
+ </div>
+ <div class="notice"><b>Nomes genéricos:</b> Aura, Saso e Super Pollo podem ter mais de um resultado. Os botões abrem a pesquisa no Maps para você validar a unidade salva antes da viagem.</div>
+</section>
+
+<section id="roupas">
+ <div class="section-title"><h2>Plano de roupas</h2><p>Camadas, não excesso de volume</p></div>
+ <div class="grid">
+  <article class="card wide">
+   <table>
+    <thead><tr><th>Dia</th><th>Base</th><th>Camadas</th><th>Para foto</th></tr></thead>
+    <tbody>
+     <tr><td>03/10 Cusco</td><td>Camiseta + calça</td><td>Casaco leve</td><td>Look urbano</td></tr>
+     <tr><td>04/10 Centro/San Blas</td><td>Dry-fit + calça</td><td>Corta-vento</td><td>Tons neutros</td></tr>
+     <tr><td>05/10 Trem</td><td>Camiseta + calça</td><td>Fleece + jaqueta leve</td><td>Conforto</td></tr>
+     <tr><td>06/10 Machu Picchu</td><td>Branco/bege + calça oliva</td><td>Jaqueta compacta</td><td>Neutros elegantes</td></tr>
+     <tr><td>07/10 Humantay</td><td>Segunda pele + dry-fit</td><td>Fleece + impermeável</td><td>Vermelho/vinho/mostarda</td></tr>
+     <tr><td>08/10 Vinicunca</td><td>Segunda pele + dry-fit</td><td>Fleece + corta-vento quente</td><td>Preto/branco/vermelho</td></tr>
+     <tr><td>09/10 Voo</td><td>Camiseta + calça</td><td>Moletom acessível</td><td>Confortável</td></tr>
+    </tbody>
+   </table>
+  </article>
+  <article class="card">
+   <h3>Comprar em Cusco</h3>
+   <p>Prioridade: fleece, gorro, luvas, buff e uma peça fotogênica. Calça de trekking e jaqueta impermeável precisam ser funcionais; confira costuras, zíper e composição.</p>
+  </article>
+ </div>
+</section>
+
+<section id="checklists">
+ <div class="section-title"><h2>Checklists</h2><p>Marcação salva neste aparelho</p></div>
+ <div class="grid">
+  <article class="card half"><h3>🎒 Machu Picchu</h3><div class="checklist" data-list="mp">
+   <label class="check"><input type="checkbox"><span>Passaporte/documento original</span></label>
+   <label class="check"><input type="checkbox"><span>Ingresso offline</span></label>
+   <label class="check"><input type="checkbox"><span>Bilhetes do trem</span></label>
+   <label class="check"><input type="checkbox"><span>Capa de chuva</span></label>
+   <label class="check"><input type="checkbox"><span>Água</span></label>
+   <label class="check"><input type="checkbox"><span>Protetor solar</span></label>
+  </div></article>
+  <article class="card half"><h3>🏔 Humantay / Vinicunca</h3><div class="checklist" data-list="andes">
+   <label class="check"><input type="checkbox"><span>Segunda pele</span></label>
+   <label class="check"><input type="checkbox"><span>Fleece</span></label>
+   <label class="check"><input type="checkbox"><span>Impermeável/corta-vento</span></label>
+   <label class="check"><input type="checkbox"><span>Luvas, gorro e buff</span></label>
+   <label class="check"><input type="checkbox"><span>Água + lanche</span></label>
+   <label class="check"><input type="checkbox"><span>Dinheiro para entrada/cavalo</span></label>
+  </div></article>
+  <article class="card half"><h3>📄 Documentos</h3><div class="checklist" data-list="docs">
+   <label class="check"><input type="checkbox"><span>Passaporte/RG válido</span></label>
+   <label class="check"><input type="checkbox"><span>Seguro viagem</span></label>
+   <label class="check"><input type="checkbox"><span>Reservas em PDF</span></label>
+   <label class="check"><input type="checkbox"><span>Cartão habilitado</span></label>
+  </div></article>
+  <article class="card half"><h3>🔌 Tecnologia</h3><div class="checklist" data-list="tech">
+   <label class="check"><input type="checkbox"><span>Power bank</span></label>
+   <label class="check"><input type="checkbox"><span>Cabo e carregador</span></label>
+   <label class="check"><input type="checkbox"><span>Mapas offline</span></label>
+   <label class="check"><input type="checkbox"><span>eSIM/chip</span></label>
+  </div></article>
+ </div>
+</section>
+
+<section id="gastos">
+ <div class="section-title"><h2>Controle de gastos</h2><p>Adicione valores durante a viagem</p></div>
+ <div class="grid">
+  <article class="card wide">
+   <div class="expense-form">
+    <input id="desc" placeholder="Descrição"/>
+    <input id="amount" type="number" step="0.01" placeholder="Valor"/>
+    <input id="currency" value="PEN" placeholder="Moeda"/>
+    <button class="btn primary" onclick="addExpense()">Adicionar</button>
+   </div>
+   <table><thead><tr><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody id="expenseRows"></tbody></table>
+  </article>
+  <article class="card">
+   <small style="color:var(--muted)">Total registrado</small>
+   <div class="total" id="expenseTotal">PEN 0,00</div>
+   <p>O total agrupa apenas a moeda selecionada com maior frequência. Para controle preciso, mantenha os lançamentos em soles.</p>
+   <button class="btn" onclick="clearExpenses()">Limpar gastos</button>
+  </article>
+ </div>
+</section>
+
+<section>
+ <div class="notice"><b>Clima:</b> as recomendações usam o padrão típico de altitude e estação, não uma previsão meteorológica de outubro de 2026. Consulte a previsão 7–10 dias antes e ajuste as camadas. Tours, preços e horários operacionais devem ser reconfirmados com fornecedores.</div>
+</section>
+</main>
+
+<footer>Feito para consulta no celular · dados de reservas organizados sem exibir documentos ou códigos pessoais.</footer>
+
+<nav class="mobilebar">
+ <a href="#inicio"><b>⌂</b>Início</a><a href="#roteiro"><b>◷</b>Roteiro</a><a href="#comer"><b>⌖</b>Lugares</a><a href="#checklists"><b>✓</b>Listas</a>
+</nav>
+
+<script>
+const trip = new Date('2026-10-03T08:15:00-03:00');
+function tick(){
+ const now=new Date(), d=trip-now, el=document.getElementById('countdown');
+ if(d<=0){el.textContent='Viagem iniciada';return}
+ const days=Math.floor(d/86400000), hrs=Math.floor((d%86400000)/3600000);
+ el.textContent=`${days}d ${hrs}h`;
+}
+tick(); setInterval(tick,60000);
+
+// Persist checklists
+document.querySelectorAll('.checklist').forEach(list=>{
+ const key='cusco-check-'+list.dataset.list;
+ const saved=JSON.parse(localStorage.getItem(key)||'[]');
+ list.querySelectorAll('input').forEach((cb,i)=>{
+  cb.checked=!!saved[i];
+  cb.addEventListener('change',()=>{
+   localStorage.setItem(key,JSON.stringify([...list.querySelectorAll('input')].map(x=>x.checked)));
+  });
+ });
+});
+
+// Expenses
+let expenses=JSON.parse(localStorage.getItem('cusco-expenses')||'[]');
+function renderExpenses(){
+ const rows=document.getElementById('expenseRows'); rows.innerHTML='';
+ expenses.forEach((e,i)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${escapeHtml(e.desc)}</td><td>${escapeHtml(e.currency)} ${Number(e.amount).toFixed(2)}</td><td><button class="btn" onclick="removeExpense(${i})">×</button></td>`;
+  rows.appendChild(tr);
+ });
+ const by={}; expenses.forEach(e=>by[e.currency]=(by[e.currency]||0)+Number(e.amount));
+ const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0]||['PEN',0];
+ document.getElementById('expenseTotal').textContent=`${top[0]} ${top[1].toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+ localStorage.setItem('cusco-expenses',JSON.stringify(expenses));
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function addExpense(){
+ const desc=document.getElementById('desc').value.trim(), amount=parseFloat(document.getElementById('amount').value), currency=document.getElementById('currency').value.trim().toUpperCase()||'PEN';
+ if(!desc||!Number.isFinite(amount)) return alert('Preencha descrição e valor.');
+ expenses.push({desc,amount,currency}); document.getElementById('desc').value='';document.getElementById('amount').value='';renderExpenses();
+}
+function removeExpense(i){expenses.splice(i,1);renderExpenses()}
+function clearExpenses(){if(confirm('Apagar todos os gastos?')){expenses=[];renderExpenses()}}
+renderExpenses();
+</script>
+</body>
+</html>
